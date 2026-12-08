@@ -21,7 +21,7 @@ jobs:
   quality-and-build:
     name: Security, Quality and Build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout source
@@ -41,6 +41,12 @@ jobs:
 
       - name: Run lint
         run: npm run lint
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npx playwright test  
 
       - name: Production build
         run: npm run build
