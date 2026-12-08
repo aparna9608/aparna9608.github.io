@@ -288,7 +288,7 @@ button {
   border-top: 1px solid var(--border);
 }
 
-/* Defer rendering work for sections below the hero */
+/* Defer rendering work for sections below the hero 
 
 .about-section,
 .skills-section,
@@ -299,7 +299,7 @@ button {
   content-visibility: auto;
   contain-intrinsic-size: auto 750px;
 }
-
+*/
 .about-section,
 .skills-section,
 .projects-section,
