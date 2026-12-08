@@ -1,18 +1,16 @@
 
 function Hero() {
   return (
-    <main className="hero">
+   <section className="hero" aria-labelledby="hero-title">
       <div className="hero-content">
 
         <p className="eyebrow">
           FORWARD DEPLOYED ENGINEER
         </p>
 
-        <h1>
-          Engineering
-          <span> Intelligent </span>
-          Solutions.
-        </h1>
+        <h1 id="hero-title">
+  Engineering Intelligent Solutions.
+</h1>
 
         <p className="description">
           I build AI-powered applications and
@@ -43,7 +41,7 @@ function Hero() {
       </div>
 
       <div className="hero-glow"></div>
-    </main>
+    </section>
   );
 }
 
