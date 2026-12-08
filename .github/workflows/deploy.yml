@@ -24,30 +24,38 @@ jobs:
     timeout-minutes: 20
 
     steps:
+      # 1. Checkout source code
       - name: Checkout source
         uses: actions/checkout@v7
 
+      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
 
+      # 3. Install dependencies
       - name: Install dependencies
         run: npm ci
 
+      # 4. Security audit
       - name: Security audit
         run: npm audit --audit-level=high
 
+      # 5. Code quality
       - name: Run lint
         run: npm run lint
 
+      # 6. Install Playwright browser
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      # 7. Functional, accessibility and responsive tests
       - name: Run Playwright tests
         run: npx playwright test
 
+      # 8. Upload test report
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -57,9 +65,15 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
+      # 9. Production build
       - name: Production build
         run: npm run build
 
+      # 10. Bundle size quality gate
+      - name: Check bundle size
+        run: npm run check:bundle
+
+      # 11. Prepare GitHub Pages artifact
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -67,6 +81,8 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
+
+    # Deploy only after successful checks on main
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     needs:
