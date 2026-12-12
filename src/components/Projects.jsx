@@ -69,16 +69,16 @@ function Projects() {
                 View Case Study →
               </button>
 
+              
               {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Explore ${project.name} repository on GitHub`}
-                >
-                  Explore Repository ↗
-                </a>
-              )}
+  <a
+    href={project.github}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Explore Repository ↗
+  </a>
+)}
             </div>
           </article>
         ))}
