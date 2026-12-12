@@ -10,6 +10,8 @@ import Experience from './components/Experience';
 import Blog from './components/Blog';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import LearningJourney from './components/LearningJourney';
+import Architecture from './components/Architecture';
 
 function App() {
   return (
@@ -25,7 +27,9 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <Architecture/>
         <Experience />
+        <LearningJourney/>
         <Blog />
         <Contact />
       </main>

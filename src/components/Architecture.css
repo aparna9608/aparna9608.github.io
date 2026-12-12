@@ -1,0 +1,136 @@
+
+.architecture-section {
+  padding: 100px 8%;
+}
+
+.architecture-overview {
+  max-width: 850px;
+  margin: 50px auto 0;
+  padding: 32px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.architecture-project-label {
+  color: #b9a2ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.architecture-flow {
+  max-width: 650px;
+  margin: auto;
+}
+
+.architecture-entry {
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.09);
+}
+
+.architecture-entry span {
+  display: block;
+  color: #b9a2ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.architecture-entry strong {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.architecture-connector {
+  text-align: center;
+  color: #a78bfa;
+  font-size: 1.6rem;
+  padding: 10px;
+}
+
+.architecture-layer {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.architecture-layer:hover {
+  border-color: rgba(167, 139, 250, 0.5);
+  transform: translateY(-2px);
+}
+
+.architecture-layer-number {
+  color: #a78bfa;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.architecture-layer-content h3 {
+  color: #ffffff;
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.architecture-layer-content span {
+  display: inline-block;
+  color: #b9a2ff;
+  font-size: 0.84rem;
+  margin-bottom: 10px;
+}
+
+.architecture-layer-content p {
+  color: #b8b4c5;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.architecture-output {
+  border-color: rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.architecture-output span {
+  color: #86efac;
+}
+
+.architecture-note {
+  max-width: 650px;
+  margin: 24px auto 0;
+  color: #9691a4;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .architecture-section {
+    padding: 70px 5%;
+  }
+
+  .architecture-overview {
+    padding: 18px;
+  }
+
+  .architecture-layer {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .architecture-entry {
+    padding: 16px 10px;
+  }
+}

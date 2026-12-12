@@ -1,10 +1,22 @@
 
+import { useState } from 'react';
 import projects from '../data/projects';
+import ProjectCaseStudy from './ProjectCaseStudy';
 
 function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  if (selectedProject) {
+    return (
+      <ProjectCaseStudy
+        project={selectedProject}
+        onBack={() => setSelectedProject(null)}
+      />
+    );
+  }
+
   return (
     <section id="projects" className="projects-section">
-
       <div className="section-heading">
         <p className="eyebrow">SELECTED WORK</p>
 
@@ -13,16 +25,15 @@ function Projects() {
         </h2>
 
         <p className="skills-intro">
-          A collection of engineering projects focused
-          on solving practical business problems.
+          Engineering projects focused on solving practical
+          business problems through backend systems,
+          automation and AI.
         </p>
       </div>
 
       <div className="projects-grid">
-
         {projects.map((project) => (
-          <div className="project-card" key={project.id}>
-
+          <article className="project-card" key={project.id}>
             <div className="project-number">
               {String(project.id).padStart(2, '0')} / {project.category}
             </div>
@@ -37,21 +48,39 @@ function Projects() {
               ))}
             </div>
 
-            <p className="project-status">
+            <p
+              className={`project-status ${
+                project.status === 'Completed'
+                  ? 'status-completed'
+                  : 'status-development'
+              }`}
+            >
               {project.status}
             </p>
 
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Explore GitHub ↗
-            </a>
+            <div className="project-actions">
+              <button
+                type="button"
+                className="project-case-study-link"
+                onClick={() => setSelectedProject(project)}
+                aria-label={`View ${project.name} case study`}
+              >
+                View Case Study →
+              </button>
 
-          </div>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Explore ${project.name} repository on GitHub`}
+                >
+                  Explore Repository ↗
+                </a>
+              )}
+            </div>
+          </article>
         ))}
-
       </div>
     </section>
   );

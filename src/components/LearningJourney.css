@@ -1,0 +1,173 @@
+
+.learning-journey-section {
+  padding: 100px 8%;
+  background: #080b14;
+}
+
+.journey-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 60px auto 0;
+}
+
+.journey-timeline::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 25px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    #a855f7,
+    rgba(168, 85, 247, 0.12)
+  );
+}
+
+.journey-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.journey-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(168, 85, 247, 0.65);
+  border-radius: 50%;
+  background: #151025;
+  color: #c084fc;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.journey-card {
+  padding: 28px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 27, 46, 0.85),
+    rgba(15, 18, 31, 0.95)
+  );
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.journey-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.55);
+}
+
+.journey-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.journey-period {
+  color: #c084fc;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.journey-type {
+  padding: 6px 10px;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 20px;
+  color: #c4b5fd;
+  font-size: 11px;
+}
+
+.journey-card h3 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+  font-size: 21px;
+}
+
+.journey-company {
+  margin: 0 0 14px;
+  color: #a78bfa;
+  font-weight: 600;
+}
+
+.journey-description {
+  margin: 0 0 20px;
+  color: #a1a1aa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.journey-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.journey-skills span {
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: rgba(168, 85, 247, 0.10);
+  color: #d8b4fe;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .learning-journey-section {
+    padding: 70px 5%;
+  }
+
+  .journey-timeline {
+    margin-top: 40px;
+  }
+
+  .journey-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .journey-timeline::before {
+    left: 19px;
+  }
+
+  .journey-marker {
+    width: 40px;
+    height: 40px;
+    font-size: 11px;
+  }
+
+  .journey-card {
+    padding: 20px 16px;
+  }
+
+  .journey-card h3 {
+    font-size: 18px;
+  }
+
+  .journey-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-card {
+    transition: none;
+  }
+
+  .journey-card:hover {
+    transform: none;
+  }
+}
