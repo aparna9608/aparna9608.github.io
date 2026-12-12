@@ -22,9 +22,11 @@ test.describe('Aparna FDE Portfolio', () => {
     const sections = [
       '#skills',
       '#projects',
+      '#architecture',
       '#experience',
       '#contact',
-      '#blog'
+      '#blog',
+      '#learning-journey',
     ];
 
     for (const section of sections) {
@@ -42,14 +44,14 @@ test.describe('Aparna FDE Portfolio', () => {
       'Backend Engineering',
       'Test Automation',
       'DevOps & CI/CD',
-      'Performance Engineering'
+      'Performance Engineering',
     ];
 
     for (const heading of skillHeadings) {
       await expect(
         skillsSection.getByRole('heading', {
           name: heading,
-          exact: true
+          exact: true,
         })
       ).toBeVisible();
     }
@@ -65,14 +67,14 @@ test.describe('Aparna FDE Portfolio', () => {
     const projectNames = [
       'SetuHaul Logistics',
       'FDE Customer Platform',
-      'CareTech'
+      'CareTech',
     ];
 
     for (const projectName of projectNames) {
       await expect(
         projectsSection.getByRole('heading', {
           name: projectName,
-          exact: true
+          exact: true,
         })
       ).toBeVisible();
     }
@@ -105,16 +107,18 @@ test.describe('Aparna FDE Portfolio', () => {
       'About',
       'Skills',
       'Projects',
+      'Architecture',
       'Experience',
+      'Learning Journey',
       'Contact',
-      'Blog'
+      'Blog',
     ];
 
     for (const linkName of navigationLinks) {
       await expect(
         page.getByRole('link', {
           name: linkName,
-          exact: true
+          exact: true,
         })
       ).toBeVisible();
     }
@@ -126,25 +130,28 @@ test.describe('Aparna FDE Portfolio', () => {
 
     await expect(
       blogSection.getByRole('heading', {
-        name: /Ideas, experiments and/
+        name: /Ideas, experiments and/,
       })
     ).toBeVisible();
 
     await expect(
       blogSection.getByRole('heading', {
-        name: 'From Automation Engineer to Forward Deployed Engineer'
+        name: 'From Automation Engineer to Forward Deployed Engineer',
+        exact: true,
       })
     ).toBeVisible();
 
     await expect(
       blogSection.getByRole('heading', {
-        name: 'Building an AI Customer Investigation Platform'
+        name: 'Building an AI Customer Investigation Platform',
+        exact: true,
       })
     ).toBeVisible();
 
     await expect(
       blogSection.getByRole('heading', {
-        name: 'Understanding LangGraph Checkpointing'
+        name: 'Understanding LangGraph Checkpointing',
+        exact: true,
       })
     ).toBeVisible();
   });
@@ -152,12 +159,13 @@ test.describe('Aparna FDE Portfolio', () => {
   // TEST 8: Open article and return to blog
   test('should open an article and navigate back to the blog', async ({ page }) => {
     await page.locator('#blog').getByRole('link', {
-      name: /Read article/
+      name: /Read article/,
     }).first().click();
 
     await expect(
       page.getByRole('heading', {
-        name: 'From Automation Engineer to Forward Deployed Engineer'
+        name: 'From Automation Engineer to Forward Deployed Engineer',
+        exact: true,
       })
     ).toBeVisible();
 
@@ -166,12 +174,12 @@ test.describe('Aparna FDE Portfolio', () => {
     );
 
     await page.getByRole('link', {
-      name: /Back to all articles/
+      name: /Back to all articles/,
     }).first().click();
 
     await expect(
       page.getByRole('heading', {
-        name: /Ideas, experiments and/
+        name: /Ideas, experiments and/,
       })
     ).toBeVisible();
   });
@@ -182,7 +190,8 @@ test.describe('Aparna FDE Portfolio', () => {
 
     await expect(
       page.getByRole('heading', {
-        name: 'Understanding LangGraph Checkpointing'
+        name: 'Understanding LangGraph Checkpointing',
+        exact: true,
       })
     ).toBeVisible();
 
@@ -197,17 +206,18 @@ test.describe('Aparna FDE Portfolio', () => {
 
     await expect(
       page.getByRole('heading', {
-        name: /Ideas, experiments and/
+        name: /Ideas, experiments and/,
       })
     ).toBeVisible();
 
     await page.locator('#blog').getByRole('link', {
-      name: /Read article/
+      name: /Read article/,
     }).last().click();
 
     await expect(
       page.getByRole('heading', {
-        name: 'Understanding LangGraph Checkpointing'
+        name: 'Understanding LangGraph Checkpointing',
+        exact: true,
       })
     ).toBeVisible();
 
@@ -215,7 +225,7 @@ test.describe('Aparna FDE Portfolio', () => {
 
     await expect(
       page.getByRole('heading', {
-        name: /Ideas, experiments and/
+        name: /Ideas, experiments and/,
       })
     ).toBeVisible();
 
@@ -223,7 +233,8 @@ test.describe('Aparna FDE Portfolio', () => {
 
     await expect(
       page.getByRole('heading', {
-        name: 'Understanding LangGraph Checkpointing'
+        name: 'Understanding LangGraph Checkpointing',
+        exact: true,
       })
     ).toBeVisible();
   });
@@ -234,7 +245,7 @@ test.describe('Aparna FDE Portfolio', () => {
 
     await expect(
       page.getByRole('heading', {
-        name: /Ideas, experiments and/
+        name: /Ideas, experiments and/,
       })
     ).toBeVisible();
 
@@ -251,7 +262,7 @@ test.describe('Aparna FDE Portfolio', () => {
 
     await expect(
       blogSection.getByRole('heading', {
-        name: /Ideas, experiments and/
+        name: /Ideas, experiments and/,
       })
     ).toBeVisible();
 
@@ -299,7 +310,7 @@ test.describe('Aparna FDE Portfolio', () => {
 
     await expect(
       journey.getByRole('heading', {
-        name: /My engineering evolution/
+        name: /My engineering evolution/,
       })
     ).toBeVisible();
 
@@ -308,13 +319,13 @@ test.describe('Aparna FDE Portfolio', () => {
       'Publicis Sapient',
       'IBM',
       'Barclays',
-      'Continuous Learning & Building'
+      'Continuous Learning & Building',
     ];
 
     for (const milestone of expectedMilestones) {
       await expect(
         journey.getByText(milestone, {
-          exact: true
+          exact: true,
         })
       ).toBeVisible();
     }
@@ -324,7 +335,7 @@ test.describe('Aparna FDE Portfolio', () => {
   test('should navigate to the learning journey section', async ({ page }) => {
     await page.getByRole('link', {
       name: 'Learning Journey',
-      exact: true
+      exact: true,
     }).click();
 
     await expect(page).toHaveURL(/#learning-journey$/);
@@ -334,51 +345,62 @@ test.describe('Aparna FDE Portfolio', () => {
     ).toBeVisible();
   });
 
-test('should open the FDE Customer Platform case study', async ({ page }) => {
-  const projectCard = page.locator('.project-card').filter({
-    has: page.getByRole('heading', {
-      name: 'FDE Customer Platform',
-      exact: true
-    })
-  });
+  // TEST 16: Open FDE Customer Platform case study
+  test('should open the FDE Customer Platform case study', async ({ page }) => {
+    const projectCard = page.locator('.project-card').filter({
+      has: page.getByRole('heading', {
+        name: 'FDE Customer Platform',
+        exact: true,
+      }),
+    });
 
-  await projectCard.getByRole('button', {
-    name: /View Case Study/
-  }).click();
-
-  await expect(
-    page.getByRole('heading', {
-      name: 'FDE Customer Platform',
-      exact: true
-    })
-  ).toBeVisible();
-
-  await expect(
-    page.getByRole('heading', {
-      name: 'Business Problem'
-    })
-  ).toBeVisible();
-
-  await expect(
-    page.getByRole('heading', {
-      name: 'System Architecture'
-    })
-  ).toBeVisible();
-});
-
-test('should return from a project case study to the project listing', async ({ page }) => {
-  await page.locator('.project-card').first()
-    .getByRole('button', {
-      name: /View Case Study/
+    await projectCard.getByRole('button', {
+      name: /View Case Study/,
     }).click();
 
-  await page.getByRole('button', {
-    name: /Back to projects/
-  }).click();
+    await expect(
+      page.getByRole('heading', {
+        name: 'FDE Customer Platform',
+        exact: true,
+      })
+    ).toBeVisible();
 
-  await expect(
-    page.locator('.project-card')
-  ).toHaveCount(3);
-});
+    await expect(
+      page.getByRole('heading', {
+        name: 'Business Problem',
+        exact: true,
+      })
+    ).toBeVisible();
+
+    await expect(
+      page.getByRole('heading', {
+        name: 'System Architecture',
+        exact: true,
+      })
+    ).toBeVisible();
+
+    await expect(
+      page.getByRole('heading', {
+        name: 'Solution Approach',
+        exact: true,
+      })
+    ).toBeVisible();
+  });
+
+  // TEST 17: Return to project listing
+  test('should return from a project case study to the project listing', async ({ page }) => {
+    await page.locator('.project-card').first()
+      .getByRole('button', {
+        name: /View Case Study/,
+      }).click();
+
+    await page.getByRole('button', {
+      name: /Back to projects/,
+    }).click();
+
+    await expect(
+      page.locator('.project-card')
+    ).toHaveCount(3);
+  });
 
 });

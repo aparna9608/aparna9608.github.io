@@ -6,6 +6,7 @@ import ProjectCaseStudy from './ProjectCaseStudy';
 function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
+  // Display the selected project's case study.
   if (selectedProject) {
     return (
       <ProjectCaseStudy
@@ -63,7 +64,7 @@ function Projects() {
                 type="button"
                 className="project-case-study-link"
                 onClick={() => setSelectedProject(project)}
-                aria-label={`View ${project.name} case study`}
+                aria-label={`View Case Study: ${project.name}`}
               >
                 View Case Study →
               </button>
